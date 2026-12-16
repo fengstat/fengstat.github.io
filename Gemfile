@@ -7,3 +7,6 @@ source "https://rubygems.org"
 # which calls `tainted?` — removed from Ruby in 3.2 — so it cannot run on any
 # modern Ruby. Jekyll 4 renders this site identically; see README.
 gem "jekyll", "~> 4.4"
+
+# Ruby 3.4+ no longer loads bigdecimal by default; Liquid 4 still requires it.
+gem "bigdecimal"
