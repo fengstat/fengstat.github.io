@@ -4,6 +4,14 @@ Detail modal for one project.
   include.index    0-based position; must match the card's index
 {%- endcomment -%}
 {%- assign image = include.project.image | default: include.project.thumb -%}
+{%- comment -%}
+Links in the modal open in a new tab. In the same tab, coming back with the
+Back button reloads the page with the modal closed, so the reader loses their
+place. The description is raw HTML from projects.yml, so its links get the
+same attributes here rather than relying on each entry to add them.
+{%- endcomment -%}
+{%- assign new_tab = 'target="_blank" rel="noopener"' -%}
+{%- assign anchor_new_tab = '<a ' | append: new_tab | append: ' ' -%}
 <div class="portfolio-modal modal fade" id="portfolioModal{{ include.index | plus: 1 }}" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-content">
         <div class="close-modal" data-dismiss="modal">
@@ -19,12 +27,12 @@ Detail modal for one project.
                         <h2>{{ include.project.title }}</h2>
                         <hr class="star-primary">
                         <img src="{{ image | relative_url }}" class="img-responsive img-centered" alt="{{ include.project.title }}">
-                        <p>{{ include.project.description }}</p>
+                        <p>{{ include.project.description | replace: '<a ', anchor_new_tab }}</p>
                         {%- if include.project.details %}
                         <ul class="list-inline item-details">
                             {%- for detail in include.project.details %}
                             <li>{{ detail.label }}:
-                                <strong>{% if detail.url %}<a href="{{ detail.url }}">{{ detail.value }}</a>{% else %}{{ detail.value }}{% endif %}
+                                <strong>{% if detail.url %}<a href="{{ detail.url }}" {{ new_tab }}>{{ detail.value }}</a>{% else %}{{ detail.value }}{% endif %}
                                 </strong>
                             </li>
                             {%- endfor %}

@@ -51,22 +51,74 @@
 
 // Uniform square tiles -----------------------------------------------------
 // The project images are 900x650, so left to themselves the tiles are wide
-// rectangles of differing heights. Fixing them to a 256px square keeps the
-// grid even; object-fit crops rather than squashing. The link is capped to
-// match, otherwise the hover caption - which is sized to the link - would
-// overhang the image.
+// rectangles of differing heights. Fixing them to a 200px square keeps the
+// grid even; object-fit crops rather than squashing. Only the image wrapper is
+// capped, so the title below can use the full column width. The hover caption
+// is sized to that wrapper, so it matches the image.
 
 #portfolio .portfolio-item .portfolio-link {
-  max-width: 256px;
+  max-width: none;
+}
+
+#portfolio .portfolio-item .portfolio-thumb {
+  max-width: 200px;
+  margin: 0 auto;
 }
 
 #portfolio .portfolio-item .portfolio-link img {
   width: 100%;
-  max-width: 256px;
+  max-width: 200px;
   aspect-ratio: 1;
   object-fit: cover;
   object-position: center;
   margin: 0 auto;
+}
+
+// Tile titles --------------------------------------------------------------
+// Set under the image rather than over it: some thumbnails are light diagrams,
+// where overlaid white text would not read. The hover caption is scoped to
+// .portfolio-thumb so it covers the image only, not the title.
+
+#portfolio .portfolio-item .portfolio-thumb {
+  position: relative;
+}
+
+#portfolio .portfolio-item .portfolio-link,
+#portfolio .portfolio-item .portfolio-link:hover,
+#portfolio .portfolio-item .portfolio-link:focus {
+  color: white;
+  text-decoration: none;
+}
+
+// Show the caption when the title is hovered too, not only the image.
+#portfolio .portfolio-item .portfolio-link:hover .caption,
+#portfolio .portfolio-item .portfolio-link:focus .caption {
+  opacity: 1;
+}
+
+#portfolio .portfolio-item .portfolio-title {
+  margin: 14px 0 0;
+  font-size: 22px;
+  line-height: 1.3;
+  text-transform: none;
+  text-align: center;
+  color: white;
+}
+
+// Tablet: three columns of about 220px, too narrow for 22px titles.
+@media (min-width: 768px) and (max-width: 991px) {
+  #portfolio .portfolio-item .portfolio-title {
+    font-size: 18px;
+  }
+}
+
+// Titles run to one, two or three lines, so tiles differ in height. Floated
+// columns then snag on a taller tile instead of starting a new row; clearing
+// the first tile of each row of three keeps the grid aligned.
+@media (min-width: 768px) {
+  #portfolio .portfolio-item:nth-child(3n+1) {
+    clear: left;
+  }
 }
 
 // Projects paging ----------------------------------------------------------

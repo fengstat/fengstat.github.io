@@ -5,11 +5,15 @@ One tile in the Projects grid, linking to its modal.
 {%- endcomment -%}
 <div class="col-sm-4 portfolio-item">
     <a href="#portfolioModal{{ include.index | plus: 1 }}" class="portfolio-link" data-toggle="modal">
-        <div class="caption">
-            <div class="caption-content">
-                <i class="fa fa-search-plus fa-3x"></i>
+        <div class="portfolio-thumb">
+            <div class="caption">
+                <div class="caption-content">
+                    <i class="fa fa-search-plus fa-3x"></i>
+                </div>
             </div>
+            {%- comment -%} Empty alt: the visible title below already names the tile. {%- endcomment %}
+            <img src="{{ include.project.thumb | relative_url }}" class="img-responsive" alt="">
         </div>
-        <img src="{{ include.project.thumb | relative_url }}" class="img-responsive" alt="{{ include.project.title }}">
+        <h4 class="portfolio-title">{{ include.project.title }}</h4>
     </a>
 </div>

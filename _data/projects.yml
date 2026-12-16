@@ -14,10 +14,10 @@
   description: >-
     Traffic crashes unfold in a few seconds, so predicting them in real time
     can directly support safety management and countermeasure design. We built
-    a deep learning model, combined with XGBoost, that identifies crashes and
+    <a href="https://doi.org/10.1016/j.aap.2022.106836">a deep learning model,
+    combined with XGBoost</a>, that identifies crashes and
     near-crashes from high-frequency, high-resolution continuous driving data.
-    A <a href="https://utc-deep-prediction.cloud.vtti.vt.edu/">web-based
-    app</a> demonstrates the model's performance.
+    A web-based app demonstrates the model's performance.
   details:
     - label: "Paper"
       value: "Accident Analysis & Prevention (2022)"
@@ -53,10 +53,18 @@
     multimodal benchmark, and a comprehensive road-readiness benchmark for
     vision LLMs.
   details:
-    - label: "Papers"
-      value: "KDD 2025, ICCV 2025, WACV 2025"
+    - label: "Road-readiness benchmark"
+      value: "KDD 2025"
+      url: "https://doi.org/10.1145/3711896.3737396"
+    - label: "SynSHRP2"
+      value: "ICCV 2025 Workshops"
+      url: "https://doi.org/10.1109/ICCVW69036.2025.00482"
+    - label: "ScVLM"
+      value: "WACV 2025 Workshops"
+      url: "https://doi.org/10.1109/WACVW65960.2025.00119"
     - label: "Earlier work"
-      value: "DuST, CVPR 2024"
+      value: "DuST, CVPR 2024 Workshops"
+      url: "https://doi.org/10.1109/CVPRW63382.2024.00456"
 
 - title: "Distracted Driving and Crash Risk"
   thumb: "img/projects/project3.png"
@@ -103,6 +111,7 @@
   details:
     - label: "Paper"
       value: "Statistics in Medicine (2019)"
+      url: "https://doi.org/10.1002/sim.8287"
     - label: "Paper"
       value: "Statistics in Medicine (2022)"
       url: "https://doi.org/10.1002/sim.9528"
