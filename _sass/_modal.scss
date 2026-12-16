@@ -45,12 +45,12 @@
 // shows clear of the title before the content begins.
 .portfolio-modal .modal-photo ~ .container {
   position: relative;
-  margin-top: 130px;
+  margin-top: 60px;
 }
 
 // With no figure, the text would start high over the photo, so start lower.
 .portfolio-modal .no-figure .modal-photo ~ .container {
-  margin-top: 190px;
+  margin-top: 100px;
 }
 
 // White halo so the title stays readable over the busy photo.
@@ -135,10 +135,28 @@ $modal-figure-width: 680px;
     height: 420px;
   }
   .portfolio-modal .modal-photo ~ .container {
-    margin-top: 60px;
+    margin-top: 30px;
   }
   .portfolio-modal .no-figure .modal-photo ~ .container {
-    margin-top: 90px;
+    margin-top: 50px;
+  }
+
+  // Desktop sizes on a phone wrap the title to 5-7 lines and the text to
+  // about 30 characters a line. Smaller type and no extra side padding give
+  // titles of 2-4 lines and about 45 characters a line.
+  .portfolio-modal .modal-content h2 {
+    font-size: 26px;
+  }
+  .portfolio-modal .modal-body {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .portfolio-modal .modal-body > p:not(.small) {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .portfolio-modal .modal-content .image-caption {
+    font-size: 14px;
   }
 }
 

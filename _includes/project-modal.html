@@ -40,7 +40,12 @@ same attributes here rather than relying on each entry to add them.
         </button>
         <div class="container">
             <div class="row">
-                <div class="col-lg-8 col-lg-offset-2">
+                {%- comment -%}
+                10 of 12 columns: on screens 1200px and wider this matches the
+                940px the popup already gets from 992px to 1199px, so titles
+                and text wrap the same on all laptops.
+                {%- endcomment %}
+                <div class="col-lg-10 col-lg-offset-1">
                     <div class="modal-body">
                         <h2>{{ include.project.title }}</h2>
                         <hr class="star-primary">
