@@ -14,12 +14,15 @@ same attributes here rather than relying on each entry to add them.
 {%- assign anchor_new_tab = '<a ' | append: new_tab | append: ' ' -%}
 <div class="portfolio-modal modal fade" id="portfolioModal{{ include.index | plus: 1 }}" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-content">
-        <div class="close-modal" data-dismiss="modal">
-            <div class="lr">
-                <div class="rl">
-                </div>
-            </div>
-        </div>
+        {%- comment -%}
+        The only close control: a real button so it can be reached by keyboard
+        and is announced by screen readers. Pinned in place by _modal.scss.
+        {%- endcomment %}
+        <button type="button" class="close-modal" data-dismiss="modal" aria-label="Close">
+            <span class="lr">
+                <span class="rl"></span>
+            </span>
+        </button>
         <div class="container">
             <div class="row">
                 <div class="col-lg-8 col-lg-offset-2">
@@ -38,7 +41,6 @@ same attributes here rather than relying on each entry to add them.
                             {%- endfor %}
                         </ul>
                         {%- endif %}
-                        <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
                     </div>
                 </div>
             </div>

@@ -20,17 +20,37 @@
 .portfolio-modal .modal-content .item-details {
   margin: 30px 0;
 }
+// The X is the popup's only close control, so it is fixed rather than
+// absolute: it stays in the corner while a long popup scrolls on a phone.
+// It is a <button>, so the browser's button styling is reset here. The white
+// disc keeps the thin X readable once it floats over a photo; on the white
+// popup background it does not show.
 .portfolio-modal .close-modal {
-  position: absolute;
+  position: fixed;
+  z-index: 2;
   width: 75px;
   height: 75px;
-  background-color: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.85);
   top: 25px;
   right: 25px;
   cursor: pointer;
 }
 .portfolio-modal .close-modal:hover {
   opacity: 0.3;
+}
+.portfolio-modal .close-modal:focus {
+  outline: none;
+}
+.portfolio-modal .close-modal:focus-visible {
+  outline: 2px solid #861F41;
+  outline-offset: 2px;
+}
+.portfolio-modal .close-modal .lr,
+.portfolio-modal .close-modal .rl {
+  display: block;
 }
 .portfolio-modal .close-modal .lr {
   height: 75px;
