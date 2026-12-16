@@ -4,39 +4,95 @@
 # the page. Fields:
 #   title       Modal heading (required)
 #   thumb       Grid tile image (required)
-#   image       Modal image; falls back to `thumb` if omitted
+#   image       Modal image; falls back to `thumb` if omitted, except with a
+#               `backdrop`, where omitting it leaves the modal without one
+#   image_caption  Optional credit or caption under the modal image; inline
+#               HTML is allowed. Use it to cite a figure taken from a paper.
+#   backdrop    Optional photo shown faded behind the top of the modal. With
+#               it, the modal image is drawn smaller, as a figure.
+#   photo_credit  Optional credit line at the end of the modal, for a tile or
+#               backdrop photo taken from elsewhere; inline HTML is allowed.
 #   description Modal body text — inline HTML is allowed and not escaped
 #   details     List of {label, value, url}; `url` is optional
 #   placeholder true marks unfinished boilerplate — see TODO notes below
 
 - title: "Real-Time Driving Risk Assessment with Deep Learning"
-  thumb: "img/projects/project1.png"
+  # Tile: a photo, which reads better than a diagram at tile size. The modal
+  # shows the same photo faded behind its top, with Figure 3 of the 2024 paper
+  # as the main image.
+  thumb: "img/projects/project1.jpeg"
+  backdrop: "img/projects/project1.jpeg"
+  image: "img/projects/twostream_figure.jpg"
+  image_caption: >-
+    Attention in the two-stream video model: (a) divided space-time attention
+    on optical flow for the temporal stream; (b) space attention on video
+    frames for the spatial stream. Figure 3 from Shi &amp; Guo (2024),
+    <em>Transportation Research Part C</em>.
   description: >-
     Traffic crashes unfold in a few seconds, so predicting them in real time
-    can directly support safety management and countermeasure design. We built
+    can directly support safety management and countermeasure design. Using
+    high-frequency, high-resolution driving data from the SHRP 2 Naturalistic
+    Driving Study, we built
     <a href="https://doi.org/10.1016/j.aap.2022.106836">a deep learning model,
-    combined with XGBoost</a>, that identifies crashes and
-    near-crashes from high-frequency, high-resolution continuous driving data.
-    A web-based app demonstrates the model's performance.
+    combined with XGBoost</a>, that identifies crashes and near-crashes from
+    vehicle kinematics. A web-based app demonstrates the model's performance.
+    Follow-up work extends this to front-view driving video with a two-stream
+    transformer model, learns representations that set crashes and
+    near-crashes apart from normal driving, and captures the abrupt, jerky
+    maneuvers seen in crashes with a stochastic jump-process model that yields
+    a new safety metric.
   details:
-    - label: "Paper"
-      value: "Accident Analysis & Prevention (2022)"
-      url: "https://doi.org/10.1016/j.aap.2022.106836"
-    - label: "Follow-up"
+    - label: "Jump-process model"
+      value: "Transportation Research Part B (2026)"
+      url: "https://doi.org/10.1016/j.trb.2026.103518"
+    - label: "Representation learning"
+      value: "Accident Analysis & Prevention (2025)"
+      url: "https://doi.org/10.1016/j.aap.2025.108148"
+    - label: "Video model"
       value: "Transportation Research Part C (2024)"
       url: "https://doi.org/10.1016/j.trc.2024.104794"
+    - label: "Kinematics model"
+      value: "Accident Analysis & Prevention (2022)"
+      url: "https://doi.org/10.1016/j.aap.2022.106836"
 
 - title: "Safety Validation of Automated Driving Systems"
-  thumb: "img/projects/natcomm_thumb.jpg"
+  # Tile and modal backdrop: a VTTI test-track photo (credited below). Modal
+  # main image: the paper's figure.
+  thumb: "img/projects/av_test_thumb.jpg"
+  backdrop: "img/projects/av_test_photo.jpg"
   image: "img/projects/natcomm_figure.jpg"
+  photo_credit: >-
+    Photo:
+    <a href="https://www.facebook.com/photo?fbid=1410672327738022&amp;set=pcb.1410672424404679">Virginia
+    Tech Transportation Institute (VTTI)</a>
   description: >-
     How do you prove an automated vehicle is safe when serious crashes are
-    rare? We develop statistical methods to choose and weight test scenarios so
-    that simulation and track testing give unbiased, efficient estimates of
-    real-world risk. This work builds on NHTSA-sponsored research on testable
+    rare? Drawing on the SHRP 2 Naturalistic Driving Study, the largest of its
+    kind, our
+    <a href="https://doi.org/10.1038/s41467-026-69675-8">Kernel Test Case
+    Sampling</a> method selects a small set of test cases that both mirrors
+    real-world driving and covers rare, high-risk corner cases. The selected
+    cases support robust crash-rate estimates and fair comparisons of
+    automated systems with human drivers. We also measure how reliably an
+    automated vehicle perceives the road: the
+    <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Perception_Characteristics_Distance_Measuring_Stability_and_Robustness_of_Perception_System_CVPR_2026_paper.html">Perception
+    Characteristics Distance</a> is the farthest distance at which an object
+    can be reliably detected when detection outputs are uncertain, tested with
+    our <a href="https://www.kaggle.com/datasets/datadrivenwheels/sensorrainfall">SensorRainFall
+    dataset</a> from the Virginia Smart Road in rain, darkness and
+    streetlight. Related work found that, as drivers gain experience with
+    <a href="https://doi.org/10.21949/hcf8-kh48">Level 2 driving
+    automation</a>, they engage more often in high-risk secondary tasks while
+    it is active. This research builds on NHTSA-sponsored work on testable
     cases and scenarios for Level 3 to Level 5 automated driving systems.
   details:
-    - label: "Paper"
+    - label: "Driver adaptation to Level 2"
+      value: "NHTSA report (2026)"
+      url: "https://doi.org/10.21949/hcf8-kh48"
+    - label: "Perception distance"
+      value: "CVPR 2026"
+      url: "https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Perception_Characteristics_Distance_Measuring_Stability_and_Robustness_of_Perception_System_CVPR_2026_paper.html"
+    - label: "Test case sampling"
       value: "Nature Communications (2026)"
       url: "https://doi.org/10.1038/s41467-026-69675-8"
     - label: "In the news"
@@ -44,7 +100,17 @@
       url: "https://news.vt.edu/articles/2026/04/vtti-research-ultimate-driver-test-autonomous-vehicles.html"
 
 - title: "Vision-Language Models for Safety-Critical Driving Events"
-  thumb: "img/projects/project4.jpg"
+  # Tile and modal backdrop: a street scene with detection boxes (only 215x120
+  # at the source, so it is soft; swap in a larger copy if one turns up).
+  # Modal main image: Figure 3 of the KDD 2025 paper.
+  thumb: "img/projects/vlm_thumb.jpg"
+  backdrop: "img/projects/vlm_backdrop.jpg"
+  image: "img/projects/dvbench_figure.jpg"
+  image_caption: >-
+    Sample questions from the DVBench benchmark, which tests vision LLMs on
+    perception (such as lighting, traffic control and objects) and reasoning
+    (such as event type, fault and hazards) in SHRP 2 driving video. Figure 3
+    from Zeng et al. (2025), <em>KDD 2025</em>.
   description: >-
     Large vision-language models can describe driving video, but are they
     reliable on the rare, high-stakes moments that matter for safety? We
@@ -67,33 +133,73 @@
       url: "https://doi.org/10.1109/CVPRW63382.2024.00456"
 
 - title: "Distracted Driving and Crash Risk"
-  thumb: "img/projects/project3.png"
+  # Tile and modal backdrop: a driver texting with a pedestrian ahead (only
+  # 265x195 at the source, so it is soft). No main image in the modal.
+  thumb: "img/projects/distracted_thumb.jpg"
+  backdrop: "img/projects/distracted_backdrop.jpg"
   description: >-
     Using naturalistic driving data, where instrumented vehicles record
     everyday driving, we quantify how distraction, age and experience change
-    crash risk. Our New England Journal of Medicine study of novice drivers
-    was covered by more than 70 news organizations and ranked among the
-    100 most-discussed studies of 2014 by Altmetric, and our PNAS paper
-    estimated the prevalence and risk of major crash factors.
+    crash risk. Our
+    <a href="https://doi.org/10.1056/NEJMsa1204142">New England Journal of
+    Medicine study</a> of novice drivers was covered by more than 70 news
+    organizations and ranked among the 100 most-discussed studies of 2014 by
+    Altmetric, and our <a href="https://doi.org/10.1073/pnas.1513271113">PNAS
+    paper</a> estimated the prevalence and risk of major crash factors. With
+    the SHRP 2 Naturalistic Driving Study, we estimate that
+    <a href="https://doi.org/10.1016/j.jsr.2022.07.005">about 8% of US
+    crashes</a> could be avoided without cellphone distraction, most of them
+    tied to visual-manual phone use such as texting. We show that the risk of
+    <a href="https://doi.org/10.1016/j.jsr.2025.03.003">looking away from the
+    road</a> climbs sharply after about 1.2 to 1.3 seconds, and after only
+    0.9 seconds when turning at an intersection, challenging the commonly
+    used 2-second threshold. A
+    <a href="https://doi.org/10.1109/tits.2023.3346684">new algorithm</a>
+    pinpoints the moments when drivers' glances before a lane change set
+    safety-critical events apart from normal driving. These findings inform
+    driver monitoring and driver assistance systems.
   details:
-    - label: "NEJM"
-      value: "2014"
-      url: "https://doi.org/10.1056/NEJMsa1204142"
-    - label: "PNAS"
-      value: "2016"
-      url: "https://doi.org/10.1073/pnas.1513271113"
-    - label: "Int. J. Epidemiology"
-      value: "2016"
+    - label: "Eyes-off-road risk"
+      value: "Journal of Safety Research (2025)"
+      url: "https://doi.org/10.1016/j.jsr.2025.03.003"
+    - label: "Lane-change glances"
+      value: "IEEE Transactions on Intelligent Transportation Systems (2024)"
+      url: "https://doi.org/10.1109/tits.2023.3346684"
+    - label: "Cellphone crash share"
+      value: "Journal of Safety Research (2022)"
+      url: "https://doi.org/10.1016/j.jsr.2022.07.005"
+    - label: "Age and distraction"
+      value: "International Journal of Epidemiology (2016)"
       url: "https://doi.org/10.1093/ije/dyw234"
+    - label: "Crash risk factors"
+      value: "PNAS (2016)"
+      url: "https://doi.org/10.1073/pnas.1513271113"
+    - label: "Novice drivers"
+      value: "New England Journal of Medicine (2014)"
+      url: "https://doi.org/10.1056/NEJMsa1204142"
 
 - title: "Hard-Braking Detection at Scale with Smartphones"
-  thumb: "img/projects/project5.jpg"
+  # Tile and modal backdrop: cars in simulated rain on the Virginia Smart
+  # Road (VTTI photo, credited below). No main image in the modal.
+  thumb: "img/projects/smartroad_rain_thumb.jpg"
+  backdrop: "img/projects/smartroad_rain_photo.jpg"
+  photo_credit: >-
+    Photo: Virginia Tech Transportation Institute (VTTI), via
+    <a href="https://www.co-opliving.com/16514/weather-made-to-order/">Cooperative
+    Living</a>
   description: >-
-    In collaboration with Google, we developed and validated methods for
-    detecting hard-braking events from smartphone sensors at scale, turning
-    everyday navigation data into a network-wide signal of road safety risk.
+    Crashes are too rare to show, in time, where and why risk is building up
+    on the road network. Hard-braking events are far more common and serve
+    as a safety surrogate. In collaboration with Google, we built
+    <a href="https://doi.org/10.1016/j.trc.2022.103949">a Transformer-based
+    model</a> that detects hard-braking events from smartphone sensors,
+    trained on drivers navigating with Google Maps. It far outperforms
+    simpler GPS- and accelerometer-based methods, and the events it detects
+    correlate strongly with crashes. This turns everyday navigation data into
+    a network-wide signal of road safety risk that can flag hot spots and
+    support safer routing.
   details:
-    - label: "Paper"
+    - label: "Smartphone hard-braking detection"
       value: "Transportation Research Part C (2023)"
       url: "https://doi.org/10.1016/j.trc.2022.103949"
     - label: "In the news"
@@ -101,17 +207,31 @@
       url: "https://news.vt.edu/articles/2021/08/research-vtti-hard-breaking-driving.html"
 
 - title: "Commercial Truck Driver Safety"
+  # Tile and modal backdrop: the same truck photo (the backdrop uses the
+  # sharper square copy). No main image in the modal.
   thumb: "img/projects/project2.png"
+  backdrop: "img/projects/project2.jpeg"
   description: >-
     With FMCSA, NHTSA and NIOSH, we study how sleep, fatigue, work hours,
     compensation and onboard safety systems affect commercial truck driver
-    safety, using Bayesian recurrent event models for repeated safety-critical
-    events. Dr. Guo also served on National Academies committees on driver
-    fatigue and on driver compensation and safety.
+    safety. A driver can have many safety-critical events over a career, so
+    we build recurrent event models for them: for example, to
+    <a href="https://doi.org/10.1002/sim.8287">assess how sleep time affects
+    truck driver performance</a>, along with
+    <a href="https://doi.org/10.1002/sim.9528">Bayesian criteria for
+    comparing such models</a>. For FMCSA, we also examined
+    <a href="https://rosap.ntl.bts.gov/view/dot/66620">whether the length of
+    a driver's medical certification</a>, the full 24 months or less, is
+    related to crashes and inspection violations. Dr. Guo also served on
+    National Academies committees on driver fatigue and on driver
+    compensation and safety.
   details:
-    - label: "Paper"
-      value: "Statistics in Medicine (2019)"
-      url: "https://doi.org/10.1002/sim.8287"
-    - label: "Paper"
+    - label: "Medical certification length"
+      value: "FMCSA report (2023)"
+      url: "https://rosap.ntl.bts.gov/view/dot/66620"
+    - label: "Comparing recurrent event models"
       value: "Statistics in Medicine (2022)"
       url: "https://doi.org/10.1002/sim.9528"
+    - label: "Sleep and driver performance"
+      value: "Statistics in Medicine (2019)"
+      url: "https://doi.org/10.1002/sim.8287"

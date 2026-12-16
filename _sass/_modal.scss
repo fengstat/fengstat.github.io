@@ -20,6 +20,146 @@
 .portfolio-modal .modal-content .item-details {
   margin: 30px 0;
 }
+// Photo backdrop -------------------------------------------------------------
+// A project can set `backdrop` to a photo shown faded into the top-left corner
+// of its popup. The paper figure then stays the main image, drawn smaller. A
+// radial mask fades the photo out from the corner, so the figure sits on clean
+// white. (A full-width band across the top was tried; the figure's white box
+// showed as a rectangle over the faded photo.)
+
+.portfolio-modal .modal-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 680px;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at top left, #000 35%, transparent 75%);
+  mask-image: radial-gradient(ellipse 100% 100% at top left, #000 35%, transparent 75%);
+  pointer-events: none;
+}
+
+// Keep the popup's content above the photo, and start it lower so the photo
+// shows clear of the title before the content begins.
+.portfolio-modal .modal-photo ~ .container {
+  position: relative;
+  margin-top: 130px;
+}
+
+// With no figure, the text would start high over the photo, so start lower.
+.portfolio-modal .no-figure .modal-photo ~ .container {
+  margin-top: 190px;
+}
+
+// White halo so the title stays readable over the busy photo.
+.portfolio-modal .modal-photo ~ .container h2 {
+  text-shadow: 0 0 12px #fff, 0 0 24px #fff;
+}
+
+// Slightly under the popup's ~750px content width, so the backdrop photo
+// still leads, but large enough to read the figure's labels.
+$modal-figure-width: 680px;
+
+.portfolio-modal .modal-content img.modal-figure-compact {
+  width: 100%;
+  max-width: $modal-figure-width;
+}
+
+// The figure is a link to its full-size image. The link, not the image,
+// carries the bottom margin, so the space under the figure is not clickable.
+.portfolio-modal .modal-content .figure-link {
+  display: block;
+  position: relative;
+  max-width: $modal-figure-width;
+  margin: 0 auto 30px;
+  cursor: zoom-in;
+}
+
+.portfolio-modal .modal-content .figure-link img.modal-figure-compact {
+  margin-bottom: 0;
+  transition: box-shadow 0.2s;
+}
+
+.portfolio-modal .modal-content .figure-link:hover img,
+.portfolio-modal .modal-content .figure-link:focus-visible img {
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+}
+
+.portfolio-modal .modal-content .figure-link:focus {
+  outline: none;
+}
+
+.portfolio-modal .modal-content .figure-link:focus-visible {
+  outline: 2px solid #861F41;
+  outline-offset: 4px;
+}
+
+// Magnifier badge, as on the Research tiles: shown on hover or keyboard
+// focus, and always on touch screens, which have no hover.
+.portfolio-modal .modal-content .figure-zoom {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  border-radius: 50%;
+  background-color: rgba(134, 31, 65, 0.85);
+  color: #fff;
+  font-size: 15px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.portfolio-modal .modal-content .figure-link:hover .figure-zoom,
+.portfolio-modal .modal-content .figure-link:focus-visible .figure-zoom {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .portfolio-modal .modal-content .figure-zoom {
+    opacity: 0.9;
+  }
+}
+
+.portfolio-modal .modal-content .figure-link + .image-caption {
+  max-width: $modal-figure-width;
+}
+
+// Phones: 60% of a narrow screen is a sliver, so widen the corner.
+@media (max-width: 767px) {
+  .portfolio-modal .modal-photo {
+    width: 100%;
+    height: 420px;
+  }
+  .portfolio-modal .modal-photo ~ .container {
+    margin-top: 60px;
+  }
+  .portfolio-modal .no-figure .modal-photo ~ .container {
+    margin-top: 90px;
+  }
+}
+
+// Credit line under a figure taken from a paper. The image above keeps its
+// 30px bottom margin, so pull the caption up to sit with the figure.
+.portfolio-modal .modal-content .image-caption {
+  margin: -18px auto 30px;
+  max-width: 640px;
+  color: #75787B;
+  line-height: 1.4;
+}
+
+// Credit for the tile and backdrop photo, at the end of the popup: small and
+// faint, so it reads as a footnote rather than part of the content.
+.portfolio-modal .modal-content .photo-credit {
+  margin: 0;
+  font-size: 11px;
+  color: #75787B;
+  opacity: 0.6;
+}
+
 // The X is the popup's only close control, so it is fixed rather than
 // absolute: it stays in the corner while a long popup scrolls on a phone.
 // It is a <button>, so the browser's button styling is reset here. The white

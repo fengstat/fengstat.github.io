@@ -3,7 +3,15 @@ Detail modal for one project.
   include.project  an entry from _data/projects.yml
   include.index    0-based position; must match the card's index
 {%- endcomment -%}
+{%- comment -%}
+Main image: `image`, else the tile. A popup with a `backdrop` photo already
+shows that photo, so there the main image is only drawn when `image` is set.
+{%- endcomment -%}
+{%- if include.project.backdrop -%}
+{%- assign image = include.project.image -%}
+{%- else -%}
 {%- assign image = include.project.image | default: include.project.thumb -%}
+{%- endif -%}
 {%- comment -%}
 Links in the modal open in a new tab. In the same tab, coming back with the
 Back button reloads the page with the modal closed, so the reader loses their
@@ -13,7 +21,14 @@ same attributes here rather than relying on each entry to add them.
 {%- assign new_tab = 'target="_blank" rel="noopener"' -%}
 {%- assign anchor_new_tab = '<a ' | append: new_tab | append: ' ' -%}
 <div class="portfolio-modal modal fade" id="portfolioModal{{ include.index | plus: 1 }}" tabindex="-1" role="dialog" aria-hidden="true">
-    <div class="modal-content">
+    <div class="modal-content{% unless image %} no-figure{% endunless %}">
+        {%- if include.project.backdrop %}
+        {%- comment -%}
+        Decorative photo faded behind the top of the popup; the paper figure
+        below stays the main image. Styled in _modal.scss.
+        {%- endcomment %}
+        <div class="modal-photo" style="background-image: url('{{ include.project.backdrop | relative_url }}');" aria-hidden="true"></div>
+        {%- endif %}
         {%- comment -%}
         The only close control: a real button so it can be reached by keyboard
         and is announced by screen readers. Pinned in place by _modal.scss.
@@ -29,7 +44,21 @@ same attributes here rather than relying on each entry to add them.
                     <div class="modal-body">
                         <h2>{{ include.project.title }}</h2>
                         <hr class="star-primary">
+                        {%- if image and include.project.backdrop %}
+                        {%- comment -%}
+                        A paper figure is drawn smaller than its text needs, so
+                        it opens full size in a new tab, where it can be zoomed.
+                        {%- endcomment %}
+                        <a class="figure-link" href="{{ image | relative_url }}" {{ new_tab }} aria-label="Open the figure full size in a new tab" title="Click to enlarge">
+                            <img src="{{ image | relative_url }}" class="img-responsive img-centered modal-figure-compact" alt="{{ include.project.title }}">
+                            <span class="figure-zoom" aria-hidden="true"><i class="fa fa-search-plus"></i></span>
+                        </a>
+                        {%- elsif image %}
                         <img src="{{ image | relative_url }}" class="img-responsive img-centered" alt="{{ include.project.title }}">
+                        {%- endif %}
+                        {%- if include.project.image_caption %}
+                        <p class="small image-caption">{{ include.project.image_caption }}</p>
+                        {%- endif %}
                         <p>{{ include.project.description | replace: '<a ', anchor_new_tab }}</p>
                         {%- if include.project.details %}
                         <ul class="list-inline item-details">
@@ -40,6 +69,9 @@ same attributes here rather than relying on each entry to add them.
                             </li>
                             {%- endfor %}
                         </ul>
+                        {%- endif %}
+                        {%- if include.project.photo_credit %}
+                        <p class="small photo-credit">{{ include.project.photo_credit | replace: '<a ', anchor_new_tab }}</p>
                         {%- endif %}
                     </div>
                 </div>
